@@ -1,0 +1,250 @@
+html { scroll-behavior: smooth; }
+
+body {
+  position: relative;
+  background-color: #040210;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: 64px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("png/1kbshot2.png") no-repeat center center;
+  background-size: cover;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+a { color: #FFFFFF; text-decoration: none; margin: 0 15px; font-weight: bold; }
+a:hover { color: #709DFF; text-decoration: underline; }
+
+h1 { font-size: 3em; color: #FFFFFF; margin-top: 20px; }
+h2 { font-size: 1.8em; color: #FFFFFF; margin: 20px 0 10px 0; }
+
+p {
+  max-width: 800px;
+  margin: 20px auto;
+  line-height: 1.6;
+  padding: 0 15px;
+  color: #FFFFFF;
+  font-size: 21px;
+}
+
+ul {
+  list-style-type: square;
+  display: inline-block;
+  text-align: left;
+  margin-top: 10px;
+}
+ul li { color: #FFFFFF; margin: 8px 0; font-size: 1.1em; }
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 36, 154, 0.9);
+  z-index: 1000;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+.logo { color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+.links { display: flex; gap: 18px; }
+.links a { color: #fff; text-decoration: none; font-weight: 700; }
+.links a:hover { color: #68E3FF; text-decoration: underline; }
+
+.hero { display: flex; justify-content: center; align-items: center; height: calc(100vh - 64px); }
+section { min-height: 100vh; padding: 80px 20px 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+.gallery-horizontal { position: relative; width: 100%; margin: 20px 0; }
+
+.scroll-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 15px;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+.scroll-container::-webkit-scrollbar { display: none; }
+
+.scroll-container img {
+  flex: 0 0 auto;
+  max-height: 500px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.gallery .scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  z-index: 10;
+}
+.gallery .scroll-btn.left { left: 5px; }
+.gallery .scroll-btn.right { right: 5px; }
+
+.image-modal {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+}
+.image-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+.image-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-pic {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* CONTACT SECTION */
+.contact {
+  min-height: 70vh;
+  padding: 80px 20px 40px;
+  text-align: center;
+}
+
+.contact-box {
+  background: rgba(0, 36, 154, 0.4);
+  padding: 20px 30px;
+  border-radius: 15px;
+  margin-top: 20px;
+  max-width: 400px;
+  color: #FFFFFF;
+  font-size: 1.2em;
+}
+
+.contact-box p {
+  margin: 12px 0;
+}
+
+.contact-box a {
+  color: #68E3FF;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}
+
+/* ----------------------------- */
+/* RESPONSIVE MOBILE SUPPORT     */
+/* ----------------------------- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  h1 { font-size: 2.2em; }
+  h2 { font-size: 1.5em; }
+  p { font-size: 18px; padding: 0 10px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+
+  nav { padding: 8px 0; }
+
+  .nav-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .links { gap: 12px; }
+
+  section {
+    padding: 60px 15px;
+    min-height: auto;
+  }
+
+  .hero {
+    height: auto;
+    padding-top: 60px;
+  }
+
+  .profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 18px;
+  }
+
+  .scroll-container img {
+    max-height: 280px;
+  }
+
+  .gallery .scroll-btn {
+    display: none;
+  }
+
+  .scroll-container { gap: 10px; }
+
+  ul { padding-left: 20px; }
+
+  .contact-box {
+    width: 90%;
+    padding: 15px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 420px) {
+
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.3em; }
+  p { font-size: 16px; }
+
+  .profile-pic {
+    width: 130px;
+    height: 130px;
+  }
+
+  .scroll-container img {
+    max-height: 240px;
+  }
+}
